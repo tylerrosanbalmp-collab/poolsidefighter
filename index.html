@@ -163,7 +163,7 @@ function proc(f,i){const fw=f.face>0?i.r:i.l,bk=f.face>0?i.l:i.r,p=f.pv;
  f.hist.push(nd);if(f.hist.length>16)f.hist.shift();f.hq=f.hq||[];f.hq.push(nd);if(f.hq.length>28)f.hq.shift();f.hu=f.hu||[];f.hu.push(nd);if(f.hu.length>44)f.hu.shift();
  const q=!!i.qcf||/2.*3.*6/.test(f.hist.join(''));
  f.pv={fw,bk,d:i.d,u:i.u};for(const n of B6)f.pv[n]=i[n];
- const hs=f.hist.join('');return{dq:/2.*3.*6.*2.*3.*6/.test(f.hu.join('')),fw,bk,e,qcf:q,dp:/6.*2.*3/.test(hs),qcb:/2.*1.*4/.test(hs),hcf:/4.*2.*6/.test((f.hq||[]).join('')),dd:/2+[^2]{2,12}2+$/.test(hs),rdp:/4.*2.*1/.test(hs),tkf:/2+3+6*9+[6-9]*$/.test(hs),tkb:/2+1+4*7+[4-7]*$/.test(hs),s:i.s,u:i.u}}
+ const hs=f.hist.join('');return{dq:/2.*3.*6.*2.*3.*6/.test(f.hu.join('')),fw,bk,e,qcf:q,dp:/[63].*2.*3/.test(hs),qcb:/2.*1.*4/.test(hs),hcf:/[14].*2.*6/.test((f.hq||[]).join('')),dd:/2+[^2]{2,12}2+$/.test(hs),rdp:/4.*2.*1/.test(hs),tkf:/2+3+6*9+[6-9]*$/.test(hs),tkb:/2+1+4*7+[4-7]*$/.test(hs),s:i.s,u:i.u}}
 function ov(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function hurt(f){const j=f.y<G-1,c=f.st=='crouch'||(f.atk&&f.atk.m.cr);return j?{x:f.x-12,y:f.y-62,w:24,h:52}:c?{x:f.x-12,y:f.y-44,w:24,h:44}:{x:f.x-12,y:f.y-70,w:24,h:70}}
 function dust(f){if(SILENT)return;for(let n=-1;n<2;n++)sparks.push({x:f.x,y:G-2,t:0,dust:1,vx:(n+Math.random()-.5)*.7,c:''})}
