@@ -672,7 +672,7 @@ function draw(){fr++;ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=fal
  if(ph=='end'||ph=='over'){txt(endMsg,W/2,100,26,'#ff5a3a');if(ph=='over'){const w=wins[0]>=2?0:1;if(!NET.on)txt(mode==2?'PLAYER '+(w+1)+' WINS':w==0?'YOU WIN':'YOU LOSE',W/2,128,14,'#fff');txt(NET.on?(NET.me==w?'YOU WIN':'YOU LOSE'):'',W/2,128,14,'#fff');if(NET.on&&NET.r){if(NET.r.ot>OVBUF){if(NET.ch=='rm')txt('WAITING FOR OPPONENT TO REMATCH...',W/2,148,8,'#ffc21a');else{txt('ENTER / J: REMATCH     K: CHARACTER SELECT',W/2,148,8,'#ffc21a');if(NET.och=='rm')txt('Opponent wants a rematch!',W/2,160,7,'#7f7')}txt('Esc: leave',W/2,172,7,'#aab')}}else txt('PRESS ENTER',W/2,148,9,'#ffc21a')}}}
 const AR={1:'↙',2:'↓',3:'↘',4:'←',5:'·',6:'→',7:'↖',8:'↑',9:'↗'},DM=['STAND','CROUCH','BLOCK','CROUCH BLOCK','CPU','BLOCK AFTER 1ST HIT'];
 function dummyInp(){const f=P[1],o=P[0],i={l:0,r:0,u:0,d:0,s:0};if(dummy==4)return ai(f,o);
- if(dummy==5){if(f.st=='hit'||f.st=='fly'||f.st=='stunned')dmyArm=1;else if(sc-lastHit>90)dmyArm=0;
+ if(dummy==5){if(f.st=='hit'||f.st=='fly'||f.st=='stunned')dmyArm=1;else if(sc-lastHit>30)dmyArm=0;
   if(dmyArm){if(o.x>f.x)i.l=1;else i.r=1;const a=o.atk,m=a&&a.m;if(m&&m.low&&!m.thr)i.d=1}return i}
  if(dummy==1||dummy==3)i.d=1;if(dummy==2||dummy==3){if(o.x>f.x)i.l=1;else i.r=1}return i}
 function logIn(i){const f=P[0],fw=f.face>0?i.r:i.l,bk=f.face>0?i.l:i.r,nd=i.d?(fw?3:bk?1:2):i.u?(fw?9:bk?7:8):(fw?6:bk?4:5),b=B6.map(n=>i[n]?n.toUpperCase():'').join(' ').trim()+(i.s?' SA':''),l=ih[ih.length-1];
