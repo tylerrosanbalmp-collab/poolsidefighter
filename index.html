@@ -172,7 +172,7 @@ function pickB(I){const l=B6.filter(n=>I.e[n]);return l[l.length-1]}
 function plinkBuf(f,np,t){f.pl=(f.pl||[]).filter(e=>pkc-e.a<=1);for(const b of np)f.pl.push({b,a:pkc});
  const ty=np[np.length-1][1],g=[...new Set(f.pl.filter(e=>e.b[1]==ty).map(e=>e.b))].sort((x,y)=>B6.indexOf(x)-B6.indexOf(y));
  f.buf={b:g[g.length-1],t:t+(g.length>1?1:0),pk:g.length>1}}
-function recIn(f,i){const fw=f.face>0?i.r:i.l,bk=f.face>0?i.l:i.r,nd=i.d?(fw?3:bk?1:2):i.u?(fw?9:bk?7:8):(fw?6:bk?4:5);f.hist.push(nd);if(f.hist.length>16)f.hist.shift();f.hq=f.hq||[];f.hq.push(nd);if(f.hq.length>28)f.hq.shift();f.pvS=f.pvS||{};{const np=B6.filter(b=>i[b]&&!f.pvS[b]);if(np.length){plinkBuf(f,np,4);f.xp=f.xp||{};for(const b of np)f.xp[b]=pkc}}f.pvS={};for(const b of B6)f.pvS[b]=i[b]}
+function recIn(f,i){const fw=f.face>0?i.r:i.l,bk=f.face>0?i.l:i.r,nd=i.d?(fw?3:bk?1:2):i.u?(fw?9:bk?7:8):(fw?6:bk?4:5);f.hist.push(nd);if(f.hist.length>16)f.hist.shift();f.hq=f.hq||[];f.hq.push(nd);if(f.hq.length>28)f.hq.shift();f.pvS=f.pvS||{};{const np=B6.filter(b=>i[b]&&!f.pvS[b]);if(np.length){plinkBuf(f,np,3);f.xp=f.xp||{};for(const b of np)f.xp[b]=pkc}}f.pvS={};for(const b of B6)f.pvS[b]=i[b]}
 const HCN={lk:'hcl',mk:'hcm',hk:'hch'};
 function spec(f,I,b,inp){const lap=f.ch=='laptop',ip=b[1]=='p',X=o=>Object.assign(o,{cx:1});if(lap&&ip&&I.dd)return X(mineAct(f,b,inp));if(lap&&!ip&&(I.dp||I.rdp)){const o=mkSp(f,'tele',b,inp);if(I.rdp&&!I.dp)o.back=1;return X(o)}if(lap&&ip&&I.dp)return X(mkSp(f,'barr',b,inp));if(lap&&ip&&I.qcb)return X(mkSp(f,'tun'+b[0],b,inp));if(!lap&&ip&&I.dp)return X(mkSp(f,'dp',b,inp));if(!lap&&!ip&&I.hcf)return X(mkSp(f,HCN[b],b,inp));if(!lap&&!ip&&I.qcb)return X(mkSp(f,'hur',b,inp));if(ip&&I.qcf)return X(mkSp(f,'sp',b,inp));return null}
 function doThrow(f,o){if(Math.abs(o.x-f.x)>54||o.y<G||['down','ko','wake','fly','jump'].includes(o.st))return;
@@ -276,7 +276,7 @@ function upd(f,o,inp,live){
  if(live&&inp.lp&&inp.lk&&(I.e.lp||I.e.lk))f.techT=9;else if(f.techT>0)f.techT--;
  if(!['hit','fly','block','stunned'].includes(f.st)&&f.stun>0)f.stun=Math.max(0,f.stun-.12);
  if(I.e.fw){if(sc-f.lf<14)I.dashF=1;f.lf=sc}if(I.e.bk){if(sc-f.lb<14)I.dashB=1;f.lb=sc}
- if(live&&!act&&f.st!='jump'){const np=B6.filter(b=>I.e[b]);if(np.length)plinkBuf(f,np,f.st=='wake'?6:4)}
+ if(live&&!act&&f.st!='jump'){const np=B6.filter(b=>I.e[b]);if(np.length)plinkBuf(f,np,f.st=='wake'?5:3)}
  if(f.buf){f.buf.t--;if(f.buf.t<=0)f.buf=null}
  if(act&&live&&f.buf&&!I.e.any){if(f.xp)for(const n of B6)if(n[1]==f.buf.b[1]&&f.xp[n]!==undefined&&pkc-f.xp[n]<=12)f.xp[n]=pkc;I.e[f.buf.b]=true;I.e.any=true;if(f.buf.pk){f.plN=3;if(mode==3)spark(f.x,f.y-110,'PLINK','#9fd')}f.buf=null}
  if(f.parryT>0){f.parryT--;if(!f.parryT)f.parryLock=26}
