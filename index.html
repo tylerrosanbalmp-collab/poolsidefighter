@@ -948,6 +948,7 @@ function pmGen(L){const gp=Math.max(14,56-5*L),Tl=Math.max(32,78-5*L),Ts=Math.ma
   if(n==2&&L>=3&&Math.random()<.35){const a=mk('lob',t),b=mk('lob',t+1);b.T=a.T;b.ox=(Math.random()<.5?-1:1)*10;ev.push(a,b);t+=gp*1.3+a.T*.15;continue}
   let at=t;for(let i=0;i<n;i++){ev.push(mk(pickTy(),at));at+=Math.max(9,18-L)+Math.random()*8}
   t=at+gp+Math.random()*gp*.5}
+ const mg=Math.max(7,14-L);for(let pass=0;pass<6;pass++){let ch=0;const o=ev.slice().sort((a,b)=>(a.at+a.T)-(b.at+b.T));for(let i=1;i<o.length;i++){const p=o[i-1],q=o[i],g=(q.at+q.T)-(p.at+p.T);if((p.ty=='low')!=(q.ty=='low')&&g<mg){q.at+=mg-g;ch=1}}if(!ch)break}
  ev.sort((a,b)=>a.at-b.at);return ev}
 function pmThrow(e){const p=P[0],x0=P[1].x-12,T=e.T;let y0,yt,g;if(e.ty=='lob'){y0=G-82;yt=G-38;g=.12}else if(e.ty=='str'){y0=G-60;yt=G-40;g=.015}else{y0=G-12;yt=G-9;g=0}
  const tx=p.x+(e.ox||0)+(Math.random()*10-5),vx=(tx-x0)/T,vy=e.ty=='low'?0:(yt-y0-.5*g*T*T)/T;
