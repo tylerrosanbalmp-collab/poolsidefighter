@@ -451,8 +451,8 @@ function frame(f){const st=f.st,P0=PT[f.ch],k=n=>f.ch+'.'+n,K=a=>a.map(k);
  if(st=='dash')return sl(K(f.dd>0?P0.dashF:P0.dashB),f.t/(f.dd>0?18:16));
  if((ph=='end'||ph=='over')&&wnr==f.pi&&st=='idle'&&P0.win){const w=K(P0.win),pp=fr/22;return[w[Math.floor(pp)%w.length]]}
  if(f.land>0&&st=='idle')return[k(P0.land)];
- if(f.ch=='tiger'){const pp=fr/3.5,i=Math.floor(pp)%48,nm=q=>q%4?'rs.'+q:'ri.'+(q/4+1);return[k(nm(i)),k(nm((i+1)%48)),pp-Math.floor(pp)]}
- if(f.ch=='laptop'){const pp=fr/6,i=Math.floor(pp)%32,nm=q=>q%4?'ls.'+q:'li.'+(q/4+1);return[k(nm(i)),k(nm((i+1)%32)),pp-Math.floor(pp)]}
+ if(f.ch=='tiger'){const pp=fr/5.25,i=Math.floor(pp)%48,nm=q=>q%4?'rs.'+q:'ri.'+(q/4+1);return[k(nm(i)),k(nm((i+1)%48)),pp-Math.floor(pp)]}
+ if(f.ch=='laptop'){const pp=fr/9,i=Math.floor(pp)%32,nm=q=>q%4?'ls.'+q:'li.'+(q/4+1);return[k(nm(i)),k(nm((i+1)%32)),pp-Math.floor(pp)]}
  const pp=fr/16,i=Math.floor(pp)%6;
  return[k('idle'+i),k('idle'+((i+1)%6)),pp-Math.floor(pp)]}
 const LIDLE=(()=>{const seq=[[0,20],[1,20],[0,20],[1,20],[2,20],[1,20],[0,20],[1,20],[0,20],[1,20],[2,20],[1,20],[3,14],[4,8],[5,5],[6,10],[7,26],[8,14],[9,12],[10,12],[11,16]];let t=0;return seq.map(([i,d])=>{t+=d;return[i,d,t]})})();
