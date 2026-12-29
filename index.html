@@ -245,7 +245,7 @@ function spawn(f,o){const a=f.atk;
  beep(500,.12,'triangle')}
 function hsOf(m,pj,kind){if(m.rehit)return 3;if(pj)return 3;if(m.hf)return m.hf;let v=m.d<=6?6:m.d<=10?7:8;if(m.inv||m.hcf||m.hur||m.rise||m.sp)v=Math.max(v,9);return v}
 function hsTier(m){return m.d<=6?4:m.d<=10?3:2}
-function tryHit(A,D,box,m,pj){SW=A;if(A.ch=='laptop'&&m.n=='jk'&&!pj)m=Object.assign({},m,{hs:[18,20,23][A.atk&&A.atk.ls>=0?A.atk.ls:1]});
+function tryHit(A,D,box,m,pj){SW=A;if(!pj&&A.ch=='tiger'&&m.n=='jp')m=Object.assign({},m,{hs:[17,19,21][A.atk&&A.atk.ls>=0?A.atk.ls:1]});else if((A.ch=='laptop'||A.ch=='tiger')&&m.n=='jk'&&!pj)m=Object.assign({},m,{hs:[18,20,23][A.atk&&A.atk.ls>=0?A.atk.ls:1]});
  if(['down','ko','wake'].includes(D.st)||(D.st=='dash'&&D.dd<0&&D.t<9)||(D.atk&&D.atk.m.inv&&D.atk.t<D.atk.m.inv)||(D.atk&&D.atk.m.sinv&&D.atk.t<D.atk.m.sinv&&!pj&&!m.thr)||!ov(box,hurt(D)))return false;
  if(pj&&D.sdT>0&&D.sdT<=34)return false;
  if(D.sdT>0&&!A.sdT){D.sdT=0;D.vx*=.2;D.vy*=.2}
