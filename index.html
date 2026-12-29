@@ -88,7 +88,7 @@ laptop:{name:'NEIL (DOUBLE TROUBLE)',shirt:'#17171c',sleeve:null,pants:'#3b57a6'
 const MV={
 lp:{k:'p',su:4,ac:3,rc:6,d:5,hs:14,bs:7,rx:6,rw:14,ry:-46,rh:10,kb:1.4},
 mp:{k:'p',su:5,ac:3,rc:13,d:8,hs:29,bs:13,rx:6,rw:17,ry:-46,rh:11,kb:1.6},
-hp:{k:'p',su:11,ac:5,rc:19,d:14,hs:23,bs:15,rx:6,rw:19,ry:-48,rh:14,kb:5,kd:1},
+hp:{k:'p',su:11,ac:5,rc:19,d:14,hs:30,bs:15,rx:6,rw:19,ry:-48,rh:14,kb:5},
 lk:{k:'k',su:5,ac:3,rc:10,d:5,hs:14,bs:8,rx:6,rw:16,ry:-36,rh:12,kb:2},
 mk:{k:'k',su:7,ac:4,rc:12,d:8,hs:22,bs:14,rx:6,rw:22,ry:-34,rh:12,kb:1.8,cl:1},
 hk:{k:'k',su:12,ac:4,rc:22,d:14,hs:22,bs:14,rx:6,rw:22,ry:-50,rh:14,kb:5,kd:1},
@@ -343,7 +343,7 @@ function upd(f,o,inp,live){
   if(ip&&(I.qcf||I.tkf)){f.atk=mkSp(f,'asp',b,inp);f.airSp=1;f.hist=[];f.vy*=.3;f.adT=0;f.jb=null;spark(f.x,f.y-100,'AIR TIGER STRIKE','#ffd23a')}
   else if(!ip&&(I.qcb||I.tkb)){f.atk=mkSp(f,'ahur',b,inp);f.airSp=1;f.hist=[];f.adT=0;f.jb=null;spark(f.x,f.y-100,'AIR TATSUBREENU','#ffd23a')}}
  if(f.st=='jump'&&live&&I.e.any&&!f.atk&&!f.airSp&&f.ch=='laptop'&&f.y<G-26&&!f.abT){const b=pickB(I);if(b&&b[1]=='p'&&I.qcf){f.atk=mkSp(f,'alp',b,inp);f.airSp=1;f.hist=[];f.vy*=.3;f.adT=0;f.jb=null;spark(f.x,f.y-100,'AIR LAPTOP','#8cf')}}
- if(f.st=='jump'&&live&&I.e.any&&!f.atk)if(!(f.sdT>34)&&!(f.rcT>10))f.jb={k:(inp.d&&I.e.hp&&!inp.hk&&f.ch!='tiger')?'jl':(I.e.lk||I.e.mk||I.e.hk)?'jk':'jp',t:7,ls:'lmh'.indexOf((pickB(I)||'mp')[0])};
+ if(f.st=='jump'&&live&&I.e.any&&!f.atk)if(!(f.sdT>34)&&!(f.rcT>10))f.jb={k:(I.e.lk||I.e.mk||I.e.hk)?'jk':'jp',t:7,ls:'lmh'.indexOf((pickB(I)||'mp')[0])};
  if(f.jb){f.jb.t--;if(f.jb.t<=0||f.st!='jump')f.jb=null}
  if(f.st=='jump'&&live&&f.jb&&!f.atk&&!f.abT&&(!f.adT||f.adT<=11)&&(!f.sdT||f.sdT<=28)){if(f.adT){f.adT=0;f.vx*=.6}if(f.sdT){f.sdT=0;f.vx*=.5;f.vy*=.5}f.atk={m:MV[f.jb.k],t:0,ls:f.jb.ls};f.jb=null;f.hist=[]}
  const k=f.st;
